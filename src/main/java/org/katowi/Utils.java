@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.HashMap;
 
-public class Loader {
+public class Utils {
 
 
 
@@ -30,7 +30,7 @@ public class Loader {
 
         String path = fileName.startsWith("/") ? fileName : "/" + fileName;
 
-        InputStream is = Loader.class.getResourceAsStream(path);
+        InputStream is = Utils.class.getResourceAsStream(path);
 
             if (is == null) {
                 throw new IllegalArgumentException("Asset nicht gefunden: " + fileName);
@@ -51,4 +51,38 @@ public class Loader {
             throw new RuntimeException("Fehler beim lesen von " + filename, e);
         }
     }
+
+    public static void printMatrix(double[][] matrix, String rowPrefix, String colPrefix) {
+        if (matrix == null || matrix.length == 0) return;
+
+
+        System.out.print("     | ");
+        for (int c = 0; c < matrix[0].length; c++) {
+            String colHeader = colPrefix + c;
+            System.out.printf("%4s ", colHeader);
+        }
+        System.out.println("\n-----+" + "-".repeat(matrix[0].length * 5));
+
+
+        for (int r = 0; r < matrix.length; r++) {
+            String rowHeader = rowPrefix + r;
+            System.out.printf("%4s | ", rowHeader);
+
+            for (int c = 0; c < matrix[r].length; c++) {
+                System.out.printf("%.2f ", matrix[r][c]);
+            }
+            System.out.println();
+        }
+    }
+
+    public static <K,V> HashMap<K,V> changeKey(HashMap<K,V> map,K existing,K replace){
+
+        if(!map.containsKey(existing)){
+            return map;
+        }
+        map.put(replace,map.get(existing));
+        map.remove(existing);
+        return map;
+    };
+
 }

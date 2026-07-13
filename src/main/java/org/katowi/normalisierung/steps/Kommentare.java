@@ -3,6 +3,15 @@ package org.katowi.normalisierung.steps;
 import org.katowi.normalisierung.NormalisierungsStep;
 
 public class Kommentare extends AbstractStep implements NormalisierungsStep {
+
+    public Kommentare(){
+
+    }
+
+    public Kommentare(String code){
+        super(code);
+    }
+
     @Override
     public NormalisierungsStep run() {
 

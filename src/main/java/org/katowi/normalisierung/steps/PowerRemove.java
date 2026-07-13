@@ -7,7 +7,7 @@ public class PowerRemove extends AbstractStep implements NormalisierungsStep {
     public NormalisierungsStep run() {
 
         this.setCode(
-                this.getCode().replaceAll(Methoden.prefix+"[0-9]{1,}", "")
+                this.getCode().replaceAll(Methode.PREFIX+"[0-9]{1,}", "")
         );
         this.setCode(
                 this.getCode().replaceAll(Variablen.prefix+"[0-9]{1,}", "")
