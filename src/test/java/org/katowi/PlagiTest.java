@@ -31,7 +31,7 @@ class PlagiTest {
         HashMap<String,String> file2Methods = n.loop(this.file2);
 
         PlagiCheck p = new PlagiCheck();
-        int[][] res = p.doCompare(file1Methods,file2Methods);
+        double[][] res = p.doCompare(file1Methods,file2Methods);
         assertTrue(res.length > 0);
         assertTrue(res[0].length > 0);
 

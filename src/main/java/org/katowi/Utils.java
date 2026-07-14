@@ -19,6 +19,7 @@ public class Utils {
             "mathe5.py",
             "faked_mathe1.py",
             "faked_mathe2.py",
+            "masked_mathe1.py",
     };
 
     public static String[] getAssetList() {
