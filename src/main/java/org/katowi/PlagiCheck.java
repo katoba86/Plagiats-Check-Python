@@ -23,7 +23,7 @@ public class PlagiCheck {
     PlagiatErgebnis percentPlagiat(double[][] result) {
 
         if (result.length == 0 || result[0].length == 0) {
-            return new PlagiatErgebnis(0, 0);
+            return new PlagiatErgebnis(0, 0,false,false);
         }
 
         int zeilen  = result.length;       // Methoden aus methods1
@@ -50,7 +50,17 @@ public class PlagiCheck {
             summeSpalten += max;
         }
 
-        return new PlagiatErgebnis(summeZeilen / zeilen, summeSpalten / spalten);
+        // Ergebnisse berechnen
+        double p1 = summeZeilen / zeilen;
+        double p2 = summeSpalten / spalten;
+
+
+        boolean m1Rejected =  (p1 >= Config.SCHWELLENWERT );
+        boolean m2Rejected =  (p2 >= Config.SCHWELLENWERT );
+
+        return new PlagiatErgebnis(p1, p2, m1Rejected, m2Rejected);
+
+
     }
 
     double[][] doCompare(HashMap<String,String> methods1,HashMap<String,String> methods2){

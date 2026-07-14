@@ -29,7 +29,7 @@ class NormalisierungsTest {
         Normalisierung n = new Normalisierung();
         HashMap<String,String> res = n.loop(this.code);
         assertEquals(3,res.size());
-        assertTrue(res.containsKey(Methode.PREFIX+"0"));
+        assertTrue(res.containsKey(Config.FUNC_PREFIX+"0"));
     }
 
 

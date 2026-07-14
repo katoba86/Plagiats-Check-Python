@@ -1,5 +1,6 @@
 package org.katowi.normalisierung.steps;
 
+import org.katowi.Config;
 import org.katowi.normalisierung.NormalisierungsStep;
 
 import java.util.regex.Matcher;
@@ -7,7 +8,7 @@ import java.util.regex.Pattern;
 
 public class Methode extends AbstractStep implements NormalisierungsStep {
 
-    public final static String PREFIX = "met";
+
     private String methodName;
 
     private int index = 0;
@@ -25,7 +26,7 @@ public class Methode extends AbstractStep implements NormalisierungsStep {
         String name = match.group(1);
 
         String regex = "\\b" + name + "\\b";
-        this.setMethodName(Methode.PREFIX+this.getIndex());
+        this.setMethodName(Config.FUNC_PREFIX+this.getIndex());
         this.code  = this.code.replaceAll(regex, this.methodName);
         return this;
     }

@@ -57,7 +57,7 @@ class StepTest {
         m.setIndex(2);
         m.setCode("def ichwillnichtmehr(n,a):\nn=1");
         m.run();
-        assertEquals(Methode.PREFIX+"2",m.getMethodName());
+        assertEquals(Config.FUNC_PREFIX+"2",m.getMethodName());
         assertEquals("def met2(n,a):\nn=1",m.getCode());
     }
 

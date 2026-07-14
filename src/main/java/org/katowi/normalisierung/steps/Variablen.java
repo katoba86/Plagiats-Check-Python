@@ -1,9 +1,9 @@
 package org.katowi.normalisierung.steps;
 
+import org.katowi.Config;
 import org.katowi.normalisierung.NormalisierungsStep;
 
 import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -33,7 +33,7 @@ public class Variablen extends AbstractStep implements NormalisierungsStep {
             if(varMatch.find()){
                 String name = varMatch.group(1);
                 if(!varMap.containsKey(name)){
-                    varMap.put(name,Variablen.prefix+Integer.toString(varMap.size()));
+                    varMap.put(name, Config.VAR_PREFIX+Integer.toString(varMap.size()));
                 }
             }
             Matcher defMatch = func.matcher(zeile);
@@ -41,7 +41,7 @@ public class Variablen extends AbstractStep implements NormalisierungsStep {
                 String[] vars = defMatch.group(1).split(","); // @todo und leer?
                 for(String _var : vars){
                     if(!varMap.containsKey(_var)){
-                        varMap.put(_var,Variablen.prefix+Integer.toString(varMap.size()));
+                        varMap.put(_var,Config.VAR_PREFIX+Integer.toString(varMap.size()));
                     }
                 }
             }
