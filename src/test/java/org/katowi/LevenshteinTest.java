@@ -22,6 +22,5 @@ class LevenshteinTest {
         assertEquals(2,Levenshtein.run("book","back"));
         assertEquals(4,Levenshtein.run("book",""));
         assertEquals(1,Levenshtein.run("AlgoSpiel","Algospiel"));
-
     }
 }

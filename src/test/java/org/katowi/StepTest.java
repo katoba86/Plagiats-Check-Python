@@ -41,6 +41,18 @@ class StepTest {
         w.run();
         assertEquals("defichwillnichtmehr(n,a):n=1",w.getCode());
     }
+    @Test
+    void StrTest() {
+        StringRemover st = new StringRemover();
+        st.setCode("def ichwillnichtmehr(n=\"hallo\",a):\nn=1");
+        st.run();
+        assertEquals("def ichwillnichtmehr(n=<STR>,a):\nn=1",st.getCode());
+
+        st.setCode("test=\"abc\"");
+        st.run();
+        assertEquals("test=<STR>",st.getCode());
+
+    }
 
 
     @Test

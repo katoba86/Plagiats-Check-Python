@@ -11,6 +11,8 @@ import java.util.regex.Pattern;
 public class Normalisierung {
 
     public record LoopResult(String code, String methodName) {};
+
+
     private boolean powerMode = false;
 
     public Normalisierung(){
@@ -116,8 +118,11 @@ public class Normalisierung {
         return res;
     }
 
+    /**
+     * @todo Wmwandlung von Tabs
+     * @param  zeile String
+     */
     private static int nestedLengthDetect(String zeile) {
-        //ganze zeile - ganze zeile bereinigt => einrueckung. @todo tab könnte durch leerzeichen ersetzt werden? aber das besser in einer normalisierung
         return zeile.length() - zeile.stripLeading().length();
     }
 }

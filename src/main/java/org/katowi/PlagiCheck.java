@@ -64,11 +64,9 @@ public class PlagiCheck {
     }
 
     double[][] doCompare(HashMap<String,String> methods1,HashMap<String,String> methods2){
-
-
         double[][] matrix = new double[methods1.size()][methods2.size()];
         int x = 0;
-        int y = 0;
+        int y;
 
         for(Map.Entry<String, String> entry1 : methods1.entrySet()){
             y=0;
@@ -78,9 +76,7 @@ public class PlagiCheck {
             }
             x++;
         }
-
         return matrix;
-
     }
 
 }

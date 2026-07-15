@@ -16,6 +16,7 @@ public class Main {
         String file1 = choose(scanner, "Verdachts-Datei");
         String file2 = choose(scanner, "Vergleichs-Datei");
 
+
         scanner.close();
 
 

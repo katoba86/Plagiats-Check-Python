@@ -26,7 +26,7 @@ public class Variablen extends AbstractStep implements NormalisierungsStep {
             /* b = Wortgrenze, praktisch um Wörter zu finden,
                 ?!= negativer "vergleichsblock". wenn 2 gleichheitszeichen, dann abbruch
              */
-        Pattern var = Pattern.compile("\\b([a-zA-Z0-9_]+)[ ]*=(?!=)");
+        Pattern var = Pattern.compile("([a-zA-Z0-9_]+)[ ]*=(?!=)");
 
         for(String zeile: zeilen){
             Matcher varMatch = var.matcher(zeile);
@@ -44,14 +44,9 @@ public class Variablen extends AbstractStep implements NormalisierungsStep {
                         varMap.put(_var,Config.VAR_PREFIX+Integer.toString(varMap.size()));
                     }
                 }
-            }
-
-
-            // Ersetzen...
-
+            }            // Ersetzen...
             Set<String> keys = varMap.keySet();
             for (String key : keys) {
-
                 String regex = "\\b" + key + "\\b";
                 this.code  = this.code.replaceAll(regex, varMap.get(key));
             }

@@ -26,10 +26,10 @@ public class Levenshtein {
                     if (compare1.charAt(i-1) == compare2.charAt(j-1)) {
                         table[i][j] = table[i-1][j-1];          // Zeichen gleich, reine Übernahme!
                     } else {
-                        int ersetzen  = table[i-1][j-1] ; //Dreiecksbildung
-                        int loeschen  = table[i-1][j];
-                        int einfuegen = table[i][j-1];
-                        table[i][j] = Math.min(ersetzen, Math.min(loeschen, einfuegen)) +1; // Kosten: 1;
+                        int v1  = table[i-1][j-1] ; //Dreiecksbildung
+                        int v2  = table[i-1][j]; //Vergleich
+                        int v3 = table[i][j-1];
+                        table[i][j] = Math.min(v1, Math.min(v2, v3)) +1; // Kosten: 1;
                     }
                 }
             }
